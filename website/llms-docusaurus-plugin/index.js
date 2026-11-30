@@ -193,7 +193,7 @@ function toMarkdown(page, language, names) {
     } else if (block.type === 'tabs') {
       out.push(language ? snippetFor(block.snippets, language) : allSnippets(block.snippets));
     } else if (!isMdx(block.text)) {
-      out.push(renameFunctions(absoluteLinks(block.text, page), rename));
+      out.push(renameFunctions(absoluteLinks(stripAnchors(block.text), page), rename));
     }
   }
   return `${out
@@ -220,8 +220,13 @@ function allSnippets(snippets) {
 }
 
 // MDX the Markdown can't carry: imports, and JSX such as images and demos
+// Empty link targets within prose (`<a id="x" />`), which mean nothing as Markdown
+function stripAnchors(line) {
+  return line.replace(/<a id="[^"]*" \/>/g, '');
+}
+
 function isMdx(line) {
-  return /^(import|export) /.test(line) || /^\s*<\/?(div|img|[A-Z]\w*)\b/.test(line);
+  return /^(import|export) /.test(line) || /^\s*(<\/?(div|img|[A-Z]\w*)\b|\{\/\*)/.test(line);
 }
 
 // Links resolve as on the website, where `./x.md` is relative to the source
