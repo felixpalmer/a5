@@ -7,6 +7,7 @@ const darkCodeTheme = prismThemes.nightOwl;
 const {resolve} = require('path');
 const {readdirSync, readFileSync} = require('fs');
 const {VERSIONS, remarkA5Version} = require('./a5-version');
+const {remarkRatingDots} = require('./remark-rating-dots');
 
 // The maintainer preview of `main`, served from a5geo.org/next (see
 // .github/workflows/website-next.yml). It is a standalone build of the same
@@ -46,8 +47,8 @@ const config = {
         docs: {
           path: '../docs',
           sidebarPath: resolve('./src/docs-sidebar.js'),
-          // Fills in {{A5_VERSION}} in install commands
-          remarkPlugins: [remarkA5Version],
+          // Fills in {{A5_VERSION}} in install commands, and draws 🟢 🟡 🔴 as flat dots
+          remarkPlugins: [remarkA5Version, remarkRatingDots],
           // Point to to the website directory in your repo.
           editUrl: 'https://github.com/felixpalmer/a5/tree/master/website'
         },
@@ -88,6 +89,13 @@ const config = {
             }
           ]
         ]),
+    [
+      './comparison-plugin',
+      {
+        page: resolve('../docs/comparison.md'),
+        data: resolve('./src/components/comparison/data.json')
+      }
+    ],
     [
       './llms-docusaurus-plugin',
       {

@@ -1,0 +1,300 @@
+{
+  "groups": [
+    {
+      "key": "essentials",
+      "label": "Essential criteria",
+      "included": true
+    },
+    {
+      "key": "workflow",
+      "label": "Workflow-specific criteria",
+      "included": false
+    }
+  ],
+  "criteria": [
+    {
+      "key": "adoption",
+      "label": "Adoption",
+      "levels": {
+        "green": "Built into major data platforms, such as BigQuery, Snowflake or Databricks",
+        "yellow": "Available in open tools and formats, such as DuckDB, QGIS or GeoParquet",
+        "red": "Used mainly in research and demos"
+      },
+      "group": "essentials",
+      "glossary": "How widely a system is supported in data platforms and tools. Can you use it where your data already lives?"
+    },
+    {
+      "key": "api",
+      "label": "API",
+      "levels": {
+        "green": "The grid's official software does indexing, hierarchy, neighbors, polygon filling and compaction",
+        "yellow": "Official software does some of these",
+        "red": "No official software"
+      },
+      "group": "essentials",
+      "glossary": "What the grid's official software can do beyond converting between coordinates and cells: moving between resolutions, finding neighbors, filling polygons with cells and compacting sets of cells."
+    },
+    {
+      "key": "equalArea",
+      "label": "Equal-area",
+      "levels": {
+        "green": "True equal-area: every cell at a resolution has the same area",
+        "yellow": "Pseudo equal-area: equal-area apart from exceptions, such as the 12 pentagons of hexagonal grids",
+        "red": "Not equal-area"
+      },
+      "group": "essentials",
+      "glossary": "Whether all cells at a resolution have the same area. With unequal cells, counts and sums per cell are biased towards the larger cells."
+    },
+    {
+      "key": "aperture",
+      "label": "Aperture",
+      "levels": {
+        "green": "4: cell edges halve at each resolution, matching the zoom levels of web maps",
+        "yellow": "5-7: fewer resolutions to choose from, which don't line up with web map zoom levels",
+        "red": "8 or more: large jumps in cell size between resolutions"
+      },
+      "group": "essentials",
+      "glossary": "How many times more cells each resolution has than the one above. A smaller aperture gives more resolutions, so more choice of cell size."
+    },
+    {
+      "key": "hierarchy",
+      "label": "Hierarchy",
+      "levels": {
+        "green": "Exact: children subdivide their parent exactly",
+        "yellow": "Children's centers lie inside their parent",
+        "red": "Some children's centers lie outside their parent"
+      },
+      "group": "essentials",
+      "glossary": "How the cells at the next finer resolution (a cell's children) relate to the cell (their parent). Rolling data up to coarser cells is only exact when the children subdivide their parent."
+    },
+    {
+      "key": "locality",
+      "label": "Locality",
+      "levels": {
+        "green": "Non-self-intersecting space-filling curve",
+        "yellow": "Some locality, but the curve self-intersects",
+        "red": "No space-filling curve"
+      },
+      "group": "essentials",
+      "glossary": "Whether cells that are close on the globe get nearby IDs. With good locality a region is a few ranges of IDs, compact to store and fast to query."
+    },
+    {
+      "key": "coverage",
+      "label": "Coverage",
+      "levels": {
+        "green": "The whole globe, including the poles",
+        "red": "Parts of the globe, such as the poles, are not covered"
+      },
+      "group": "workflow",
+      "glossary": "Whether the grid covers the whole globe, including the poles."
+    },
+    {
+      "key": "resolution",
+      "label": "Resolution",
+      "levels": {
+        "green": "Finest cells of 1 cm² or smaller, at the top resolution a 64-bit index can encode",
+        "yellow": "Finest cells smaller than 10 cm²",
+        "red": "Finest cells of 10 cm² or larger"
+      },
+      "group": "workflow",
+      "glossary": "The size of the finest cells that the grid's 64-bit index can encode."
+    },
+    {
+      "key": "topology",
+      "label": "Single topology",
+      "levels": {
+        "green": "Every cell has the same number of edges",
+        "yellow": "Every cell has the same number of edges apart from a fixed number of exceptions",
+        "red": "Number of cell edges depends on cell type, of which there are more than one"
+      },
+      "group": "workflow",
+      "glossary": "Whether every cell has the same number of edges."
+    },
+    {
+      "key": "neighbors",
+      "label": "Neighbors",
+      "levels": {
+        "green": "Edge-only neighbors",
+        "yellow": "Majority of neighbors share an edge; minority touch only at a corner",
+        "red": "As many edge-neighbors as those touching at corner"
+      },
+      "group": "workflow",
+      "glossary": "How cells touch the cells around them. Edge-only neighbors are best for convolutions and flow simulation."
+    },
+    {
+      "key": "compactness",
+      "label": "Compactness",
+      "levels": {
+        "green": "IPQ compactness above 0.8 (hexagonal grids)",
+        "yellow": "IPQ compactness in the 0.7-0.8 range",
+        "red": "IPQ compactness below 0.7"
+      },
+      "group": "workflow",
+      "glossary": "How close the cells are to circles, measured by the isoperimetric quotient (IPQ, 4π · area / perimeter²; 1 for a circle). See the [IPQ compactness distribution over popular geodesic DGGS](https://vgrid.gishub.vn/#ipq-compactness-distribution-over-popular-geodesic-dggs)."
+    }
+  ],
+  "grids": [
+    {
+      "name": "A5",
+      "url": "https://a5geo.org",
+      "adoption": "yellow",
+      "api": "green",
+      "equalArea": "green",
+      "aperture": "green",
+      "hierarchy": "red",
+      "locality": "green",
+      "coverage": "green",
+      "resolution": {
+        "rating": "green",
+        "note": "0.3 cm² at resolution 30"
+      },
+      "topology": {
+        "rating": "green",
+        "note": "All pentagons"
+      },
+      "neighbors": "yellow",
+      "compactness": "yellow"
+    },
+    {
+      "name": "H3",
+      "url": "https://h3geo.org",
+      "adoption": "green",
+      "api": "green",
+      "equalArea": "red",
+      "aperture": "yellow",
+      "hierarchy": "yellow",
+      "locality": "yellow",
+      "coverage": "green",
+      "resolution": {
+        "rating": "red",
+        "note": "0.9 m² at resolution 15"
+      },
+      "topology": {
+        "rating": "yellow",
+        "note": "Hexagons, plus 12 pentagons at every resolution"
+      },
+      "neighbors": "green",
+      "compactness": "green"
+    },
+    {
+      "name": "S2",
+      "url": "https://s2geometry.io",
+      "adoption": "green",
+      "api": "green",
+      "equalArea": "red",
+      "aperture": "green",
+      "hierarchy": "green",
+      "locality": "green",
+      "coverage": "green",
+      "resolution": {
+        "rating": "green",
+        "note": "0.74 cm² at level 30"
+      },
+      "topology": {
+        "rating": "green",
+        "note": "All quadrilaterals"
+      },
+      "neighbors": "red",
+      "compactness": "yellow"
+    },
+    {
+      "name": "Geohash",
+      "url": "https://en.wikipedia.org/wiki/Geohash",
+      "adoption": "green",
+      "api": {
+        "rating": "red",
+        "note": "A public-domain algorithm with many independent libraries"
+      },
+      "equalArea": "red",
+      "aperture": "red",
+      "hierarchy": "green",
+      "locality": "yellow",
+      "coverage": "green",
+      "resolution": {
+        "rating": "yellow",
+        "note": "7 cm² at the equator, with 12 characters"
+      },
+      "topology": {
+        "rating": "red",
+        "note": "Rectangles, but the cells touching the poles are triangles, more of them at each resolution"
+      },
+      "neighbors": "red",
+      "compactness": "red"
+    },
+    {
+      "name": "Quadkey",
+      "url": "https://learn.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system",
+      "adoption": "green",
+      "api": {
+        "rating": "yellow",
+        "note": "Microsoft publishes sample conversion code only; CARTO's quadbin-py, for its Quadbin variant, has everything but compaction"
+      },
+      "equalArea": "red",
+      "aperture": "green",
+      "hierarchy": "green",
+      "locality": "yellow",
+      "coverage": {
+        "rating": "red",
+        "note": "Web Mercator stops at 85.05° north and south, leaving out the poles"
+      },
+      "resolution": {
+        "rating": "red",
+        "note": "0.36 m² at the equator, at Quadbin zoom 26"
+      },
+      "topology": {
+        "rating": "green",
+        "note": "All squares on the Web Mercator map, which stops short of the poles"
+      },
+      "neighbors": "red",
+      "compactness": "yellow"
+    },
+    {
+      "name": "rHEALPix",
+      "url": "https://github.com/manaakiwhenua/rhealpixdggs-py",
+      "adoption": "yellow",
+      "api": {
+        "rating": "green",
+        "note": "rhealpixdggs-py, the reference implementation of the OGC standard"
+      },
+      "equalArea": "green",
+      "aperture": "red",
+      "hierarchy": "green",
+      "locality": "red",
+      "coverage": "green",
+      "resolution": {
+        "rating": "red",
+        "note": "51 cm² at level 17"
+      },
+      "topology": {
+        "rating": "red",
+        "note": "Quadrilaterals, plus a round cap cell at each pole and triangular dart cells along the diagonals of the polar regions, more of them at each resolution"
+      },
+      "neighbors": "red",
+      "compactness": "yellow"
+    },
+    {
+      "name": "IGEO7",
+      "url": "https://igeo7.org",
+      "adoption": "red",
+      "api": {
+        "rating": "green",
+        "note": "Official Python API; point indexing and polygon filling run the DGGRID program"
+      },
+      "equalArea": "yellow",
+      "aperture": "yellow",
+      "hierarchy": "yellow",
+      "locality": "yellow",
+      "coverage": "green",
+      "resolution": {
+        "rating": "yellow",
+        "note": "6.4 cm² at resolution 20"
+      },
+      "topology": {
+        "rating": "yellow",
+        "note": "Hexagons, plus 12 pentagons at every resolution"
+      },
+      "neighbors": "green",
+      "compactness": "green"
+    }
+  ]
+}
