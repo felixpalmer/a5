@@ -78,8 +78,6 @@ const Table = styled.table`
   }
 `;
 
-
-
 const HeaderButton = styled.button`
   all: unset;
   cursor: pointer;
@@ -386,7 +384,8 @@ function Radars({grids: shown, criteria: axes}) {
         ))}
       </RadarGrid>
       <Note>
-        Ratings are plotted on three rings, from 🔴 innermost to 🟢 outermost. The dashed outline is {REFERENCE.name}, for comparison.
+        Ratings are plotted on three rings, from 🔴 innermost to 🟢 outermost. The dashed outline is {REFERENCE.name},
+        for comparison.
       </Note>
     </>
   );
