@@ -6,10 +6,12 @@
 import MDXComponents from '@theme-original/MDXComponents';
 import CodeTabs from '../components/code-tabs';
 import {ConwayDemo, TilingDemo} from '../components/embedded-demos';
+import {GridComparison} from '../components/comparison';
 
 export default {
   ...MDXComponents,
   CodeTabs,
   ConwayDemo,
+  GridComparison,
   TilingDemo
 };

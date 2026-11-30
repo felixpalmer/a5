@@ -83,3 +83,57 @@ html:has(.a5-homepage) .navbar .clean-btn,
 html:has(.a5-homepage) .navbar__toggle {
   color: #d8d8e8;
 }
+
+/* Rating dots: the comparison table's, and 🟢 🟡 🔴 in the docs (drawn by
+   remark-rating-dots.js) */
+:root {
+  --rating-green: #22a35a;
+  --rating-yellow: #e0a419;
+  --rating-red: #d64545;
+}
+.rating-dot {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  vertical-align: -0.05em;
+}
+.rating-dot--green {
+  background: var(--rating-green);
+}
+.rating-dot--yellow {
+  background: var(--rating-yellow);
+}
+.rating-dot--red {
+  background: var(--rating-red);
+}
+
+/* Comparison page: the "?" links to the glossary, drawn as circled buttons
+   that stay next to their term, and glossary entries scrolled clear of the
+   fixed navbar */
+a[href^='#glossary-'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-left: 0.3em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75em;
+  font-weight: bold;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+}
+a[href^='#glossary-']:hover {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-background-color);
+  text-decoration: none;
+}
+td:has(> a[href^='#glossary-']) {
+  white-space: nowrap;
+}
+[id^='glossary-'] {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}

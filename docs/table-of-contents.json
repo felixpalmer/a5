@@ -2,7 +2,7 @@
   {
     "type": "category",
     "label": "Overview",
-    "items": ["README", "whats-new", "upgrade-guide"]
+    "items": ["README", "comparison", "whats-new", "upgrade-guide"]
   },
   {
     "type": "category",
