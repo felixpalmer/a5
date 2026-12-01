@@ -71,12 +71,11 @@
       "key": "locality",
       "label": "Locality",
       "levels": {
-        "green": "Non-self-intersecting space-filling curve",
-        "yellow": "Some locality, but the curve self-intersects",
-        "red": "No space-filling curve"
+        "green": "Consecutive IDs are always (nearly) neighboring cells, with no large jumps in the space-filling curve",
+        "red": "The space-filling curve can make large jumps between consecutive IDs"
       },
       "group": "essentials",
-      "glossary": "Whether cells that are close on the globe get nearby IDs. With good locality a region is a few ranges of IDs, compact to store and fast to query."
+      "glossary": "How consecutive cell IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example when filling polygons with cells."
     },
     {
       "key": "coverage",
@@ -105,7 +104,7 @@
       "levels": {
         "green": "Every cell has the same number of edges",
         "yellow": "Every cell has the same number of edges apart from a fixed number of exceptions",
-        "red": "Number of cell edges depends on cell type, of which there are more than one"
+        "red": "Cells with other numbers of edges, more of them at each resolution"
       },
       "group": "workflow",
       "glossary": "Whether every cell has the same number of edges."
@@ -116,7 +115,7 @@
       "levels": {
         "green": "Edge-only neighbors",
         "yellow": "Majority of neighbors share an edge; minority touch only at a corner",
-        "red": "As many edge-neighbors as those touching at corner"
+        "red": "As many neighbors touch only at a corner as share an edge"
       },
       "group": "workflow",
       "glossary": "How cells touch the cells around them. Edge-only neighbors are best for convolutions and flow simulation."
@@ -163,7 +162,7 @@
       "equalArea": "red",
       "aperture": "yellow",
       "hierarchy": "yellow",
-      "locality": "yellow",
+      "locality": "red",
       "coverage": "green",
       "resolution": {
         "rating": "red",
@@ -208,7 +207,7 @@
       "equalArea": "red",
       "aperture": "red",
       "hierarchy": "green",
-      "locality": "yellow",
+      "locality": "red",
       "coverage": "green",
       "resolution": {
         "rating": "yellow",
@@ -232,7 +231,7 @@
       "equalArea": "red",
       "aperture": "green",
       "hierarchy": "green",
-      "locality": "yellow",
+      "locality": "red",
       "coverage": {
         "rating": "red",
         "note": "Web Mercator stops at 85.05° north and south, leaving out the poles"
@@ -283,7 +282,7 @@
       "equalArea": "yellow",
       "aperture": "yellow",
       "hierarchy": "yellow",
-      "locality": "yellow",
+      "locality": "red",
       "coverage": "green",
       "resolution": {
         "rating": "yellow",
