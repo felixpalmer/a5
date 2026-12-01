@@ -71,12 +71,11 @@
       "key": "locality",
       "label": "Locality",
       "levels": {
-        "green": "Non-self-intersecting space-filling curve",
-        "yellow": "Some locality, but the curve self-intersects",
-        "red": "No space-filling curve"
+        "green": "Consecutive IDs are always (nearly) neighboring cells, with no large jumps in the spacefilling curve",
+        "red": "Consecutive IDs can map to large jumps in the spacefilling curve"
       },
       "group": "essentials",
-      "glossary": "Whether cells that are close on the globe get nearby IDs. With good locality a region is a few ranges of IDs, compact to store and fast to query."
+      "glossary": "How consecutive cells IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example point-in-polygon tests."
     },
     {
       "key": "coverage",
@@ -163,7 +162,7 @@
       "equalArea": "red",
       "aperture": "yellow",
       "hierarchy": "yellow",
-      "locality": "yellow",
+      "locality": "red",
       "coverage": "green",
       "resolution": {
         "rating": "red",
@@ -208,7 +207,7 @@
       "equalArea": "red",
       "aperture": "red",
       "hierarchy": "green",
-      "locality": "yellow",
+      "locality": "red",
       "coverage": "green",
       "resolution": {
         "rating": "yellow",
@@ -232,7 +231,7 @@
       "equalArea": "red",
       "aperture": "green",
       "hierarchy": "green",
-      "locality": "yellow",
+      "locality": "red",
       "coverage": {
         "rating": "red",
         "note": "Web Mercator stops at 85.05° north and south, leaving out the poles"
@@ -283,7 +282,7 @@
       "equalArea": "yellow",
       "aperture": "yellow",
       "hierarchy": "yellow",
-      "locality": "yellow",
+      "locality": "red",
       "coverage": "green",
       "resolution": {
         "rating": "yellow",
