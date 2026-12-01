@@ -2,9 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) A5 contributors
 
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import styled from 'styled-components';
-import {groups, criteria, grids} from './data.json';
+import data from './data.json';
+
+// JSON modules only have a default export
+const {groups, criteria, grids} = data;
 
 // docs/comparison.md also holds the table as Markdown, written from the
 // same data by website/comparison-plugin, for /llms.txt
@@ -244,18 +247,21 @@ export function GridComparison() {
   );
 }
 
+// No gaps, so the shading of alternate rows (see Radars) runs across each row
 const RadarGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
   margin: 16px 0 8px;
 `;
 
 const RadarCard = styled.figure`
   margin: 0;
+  padding: 12px 0;
   text-align: center;
+  background: ${props => (props.$shaded ? 'var(--ifm-color-emphasis-100)' : 'transparent')};
   figcaption {
     font-weight: bold;
+    line-height: 1.2;
   }
   svg {
     width: 100%;
@@ -272,8 +278,12 @@ const Note = styled.p`
 const SIZE = 240;
 const RADIUS = 72;
 const LABEL_RADIUS = RADIUS + 14;
-// Room either side for the axis labels
+// Room either side for the axis labels, and just enough above and below them
+// (half their height) that each caption sits close under its own diagram
 const PAD = 24;
+const MARGIN = 6;
+const TOP = SIZE / 2 - LABEL_RADIUS - MARGIN;
+const HEIGHT = 2 * (LABEL_RADIUS + MARGIN);
 const MIN_AXES = 3;
 
 function polar(index, count, radius) {
@@ -289,12 +299,12 @@ function toPoints(points) {
   return points.map(p => p.join(',')).join(' ');
 }
 
-function Radar({grid, axes}) {
+function Radar({grid, axes, shaded}) {
   const n = axes.length;
   const points = shape(grid, axes);
   return (
-    <RadarCard>
-      <svg viewBox={`${-PAD} 0 ${SIZE + 2 * PAD} ${SIZE}`} role="img" aria-label={`${grid.name} radar diagram`}>
+    <RadarCard $shaded={shaded}>
+      <svg viewBox={`${-PAD} ${TOP} ${SIZE + 2 * PAD} ${HEIGHT}`} role="img" aria-label={`${grid.name} radar diagram`}>
         {Object.values(RATING_SCORES).map(score => (
           <polygon
             key={score}
@@ -372,15 +382,35 @@ function Radar({grid, axes}) {
   );
 }
 
+// The number of columns the grid lays out, which depends on its width.
+// Measured again when the grid reappears, after too few criteria hid it
+function useColumns(ref, visible) {
+  const [columns, setColumns] = useState(1);
+  useEffect(() => {
+    const grid = ref.current;
+    if (!grid) return undefined;
+    const update = () => setColumns(getComputedStyle(grid).gridTemplateColumns.split(' ').length);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, [ref, visible]);
+  return columns;
+}
+
 function Radars({grids: shown, criteria: axes}) {
-  if (axes.length < MIN_AXES) {
+  // Alternate rows are shaded, so each caption reads as part of its row
+  const gridRef = useRef(null);
+  const visible = axes.length >= MIN_AXES;
+  const columns = useColumns(gridRef, visible);
+  if (!visible) {
     return <Note>Include at least {MIN_AXES} criteria to draw the radar diagrams.</Note>;
   }
   return (
     <>
-      <RadarGrid>
-        {shown.map(grid => (
-          <Radar key={grid.name} grid={grid} axes={axes} />
+      <RadarGrid ref={gridRef}>
+        {shown.map((grid, i) => (
+          <Radar key={grid.name} grid={grid} axes={axes} shaded={Math.floor(i / columns) % 2 === 1} />
         ))}
       </RadarGrid>
       <Note>
