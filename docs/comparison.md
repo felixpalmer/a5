@@ -4,9 +4,9 @@ description: "How A5 compares with other spatial grids (H3, S2, Geohash, Quadkey
 
 # Comparison
 
-This page compares A5 to other grid systems, by giving a score (🟢 Good, 🟡 Partial or 🔴 Poor) in a number of [Criteria](#criteria). The ratings are deliberately coarse, to provide an overview at a glance. 
+This page compares A5 to other grid systems, by giving a score (🟢 Good, 🟡 Partial or 🔴 Poor) on a number of [criteria](#criteria). The ratings are deliberately coarse, to provide an overview at a glance.
 
-The [Criteria](#criteria) are split into _Essential_ and _Workflow-Specific_, with only the _Essential_ criteria being shown by default. You can enable/disable the criteria at will to adjust the comparison to best fit your use-case.
+The [Criteria](#criteria) are split into _Essential_ and _Workflow-Specific_, with only the _Essential_ criteria being shown by default. You can enable/disable the criteria at will to adjust the comparison to best fit your use case.
 
 ## Scores
 
@@ -41,7 +41,7 @@ The [Criteria](#criteria) are split into _Essential_ and _Workflow-Specific_, wi
 | **Equal-area** [?](#glossary-equal-area "Whether all cells at a resolution have the same area. With unequal cells, counts and sums per cell are biased towards the larger cells.") | True equal-area: every cell at a resolution has the same area | Pseudo equal-area: equal-area apart from exceptions, such as the 12 pentagons of hexagonal grids | Not equal-area |
 | **Aperture** [?](#glossary-aperture "How many times more cells each resolution has than the one above. A smaller aperture gives more resolutions, so more choice of cell size.") | 4: cell edges halve at each resolution, matching the zoom levels of web maps | 5-7: fewer resolutions to choose from, which don't line up with web map zoom levels | 8 or more: large jumps in cell size between resolutions |
 | **Hierarchy** [?](#glossary-hierarchy "How the cells at the next finer resolution (a cell's children) relate to the cell (their parent). Rolling data up to coarser cells is only exact when the children subdivide their parent.") | Exact: children subdivide their parent exactly | Children's centers lie inside their parent | Some children's centers lie outside their parent |
-| **Locality** [?](#glossary-locality "How consecutive cells IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example point-in-polygon tests.") | Consecutive IDs are always (nearly) neighboring cells, with no large jumps in the spacefilling curve | — | Consecutive IDs can map to large jumps in the spacefilling curve |
+| **Locality** [?](#glossary-locality "How consecutive cell IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example when filling polygons with cells.") | Consecutive IDs are always (nearly) neighboring cells, with no large jumps in the space-filling curve | — | The space-filling curve can make large jumps between consecutive IDs |
 
 ### Workflow-specific criteria
 
@@ -49,8 +49,8 @@ The [Criteria](#criteria) are split into _Essential_ and _Workflow-Specific_, wi
 | --- | --- | --- | --- |
 | **Coverage** [?](#glossary-coverage "Whether the grid covers the whole globe, including the poles.") | The whole globe, including the poles | — | Parts of the globe, such as the poles, are not covered |
 | **Resolution** [?](#glossary-resolution "The size of the finest cells that the grid's 64-bit index can encode.") | Finest cells of 1 cm² or smaller, at the top resolution a 64-bit index can encode | Finest cells smaller than 10 cm² | Finest cells of 10 cm² or larger |
-| **Single topology** [?](#glossary-single-topology "Whether every cell has the same number of edges.") | Every cell has the same number of edges | Every cell has the same number of edges apart from a fixed number of exceptions | Number of cell edges depends on cell type, of which there are more than one |
-| **Neighbors** [?](#glossary-neighbors "How cells touch the cells around them. Edge-only neighbors are best for convolutions and flow simulation.") | Edge-only neighbors | Majority of neighbors share an edge; minority touch only at a corner | As many edge-neighbors as those touching at corner |
+| **Single topology** [?](#glossary-single-topology "Whether every cell has the same number of edges.") | Every cell has the same number of edges | Every cell has the same number of edges apart from a fixed number of exceptions | Cells with other numbers of edges, more of them at each resolution |
+| **Neighbors** [?](#glossary-neighbors "How cells touch the cells around them. Edge-only neighbors are best for convolutions and flow simulation.") | Edge-only neighbors | Majority of neighbors share an edge; minority touch only at a corner | As many neighbors touch only at a corner as share an edge |
 | **Compactness** [?](#glossary-compactness "How close the cells are to circles, measured by the isoperimetric quotient (IPQ, 4π · area / perimeter²; 1 for a circle).") | IPQ compactness above 0.8 (hexagonal grids) | IPQ compactness in the 0.7-0.8 range | IPQ compactness below 0.7 |
 
 {/* END generated: criteria */}
@@ -66,7 +66,7 @@ The [Criteria](#criteria) are split into _Essential_ and _Workflow-Specific_, wi
 - <a id="glossary-coverage" />**Coverage**: Whether the grid covers the whole globe, including the poles.
 - <a id="glossary-equal-area" />**Equal-area**: Whether all cells at a resolution have the same area. With unequal cells, counts and sums per cell are biased towards the larger cells.
 - <a id="glossary-hierarchy" />**Hierarchy**: How the cells at the next finer resolution (a cell's children) relate to the cell (their parent). Rolling data up to coarser cells is only exact when the children subdivide their parent.
-- <a id="glossary-locality" />**Locality**: How consecutive cells IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example point-in-polygon tests.
+- <a id="glossary-locality" />**Locality**: How consecutive cell IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example when filling polygons with cells.
 - <a id="glossary-neighbors" />**Neighbors**: How cells touch the cells around them. Edge-only neighbors are best for convolutions and flow simulation.
 - <a id="glossary-resolution" />**Resolution**: The size of the finest cells that the grid's 64-bit index can encode.
 - <a id="glossary-single-topology" />**Single topology**: Whether every cell has the same number of edges.

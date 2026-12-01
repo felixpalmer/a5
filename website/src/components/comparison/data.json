@@ -71,11 +71,11 @@
       "key": "locality",
       "label": "Locality",
       "levels": {
-        "green": "Consecutive IDs are always (nearly) neighboring cells, with no large jumps in the spacefilling curve",
-        "red": "Consecutive IDs can map to large jumps in the spacefilling curve"
+        "green": "Consecutive IDs are always (nearly) neighboring cells, with no large jumps in the space-filling curve",
+        "red": "The space-filling curve can make large jumps between consecutive IDs"
       },
       "group": "essentials",
-      "glossary": "How consecutive cells IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example point-in-polygon tests."
+      "glossary": "How consecutive cell IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example when filling polygons with cells."
     },
     {
       "key": "coverage",
@@ -104,7 +104,7 @@
       "levels": {
         "green": "Every cell has the same number of edges",
         "yellow": "Every cell has the same number of edges apart from a fixed number of exceptions",
-        "red": "Number of cell edges depends on cell type, of which there are more than one"
+        "red": "Cells with other numbers of edges, more of them at each resolution"
       },
       "group": "workflow",
       "glossary": "Whether every cell has the same number of edges."
@@ -115,7 +115,7 @@
       "levels": {
         "green": "Edge-only neighbors",
         "yellow": "Majority of neighbors share an edge; minority touch only at a corner",
-        "red": "As many edge-neighbors as those touching at corner"
+        "red": "As many neighbors touch only at a corner as share an edge"
       },
       "group": "workflow",
       "glossary": "How cells touch the cells around them. Edge-only neighbors are best for convolutions and flow simulation."
