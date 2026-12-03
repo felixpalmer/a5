@@ -59,6 +59,7 @@ Tools for visualizing A5 cell data.
 
 - **a5pyramid**: 📖 [Docs](https://belian-earth.github.io/a5pyramid/) • 🔗 [Source](https://github.com/belian-earth/a5pyramid) *Builds level-of-detail pyramids of A5 cells as Parquet, from R.*
 - **geoparquet.io**: 🔗 [Website](https://geoparquet.io/) • 📖 [Docs](https://geoparquet.io/guide/partition/#by-a5-cells) • 🔗 [Source](https://github.com/geoparquet/geoparquet-io) *Adds A5 cell columns to GeoParquet files and partitions them by cell.*
+- **Portolan**: 📖 [Docs](https://cli.portolan-sdi.org/reference/configuration/#vector-conversion) • 📦 [Package](https://pypi.org/project/portolan-cli/) • 🔗 [Source](https://github.com/portolan-sdi/portolan-cli) *Manages geospatial data catalogs, can add an A5 cell column when writing GeoParquet.*
 - **spml**: 📖 [Docs](https://pysal.org/spml/) • 📦 [Package](https://pypi.org/project/spml/) • 🔗 [Source](https://github.com/pysal/spml) *Spatial machine learning from PySAL, with A5 cells for cross-validation.*
 - **tylertoo**: 📖 [Docs](https://geoparquet-io.github.io/tylertoo/) • 📦 [Package](https://crates.io/crates/tylertoo) • 🔗 [Source](https://github.com/geoparquet-io/tylertoo) *Converts GeoParquet to PMTiles, with A5 cell overviews.*
 
