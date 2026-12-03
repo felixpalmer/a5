@@ -5,8 +5,9 @@
 // Publishes the docs for AI coding agents, following https://llmstxt.org:
 //
 //   /llms.txt                   index: what A5 is, then a link to every page
-//   /llms-<language>.txt        one file per language: introduction, quickstart
-//                               and API reference, with only that language's
+//   /llms-<language>.txt        one file per language: introduction, quickstart,
+//                               API reference and the libraries and tools that
+//                               work with A5, with only that language's
 //                               <CodeTabs> snippets and function names
 //   /docs/<page>.md             each docs page as Markdown, all languages
 //
@@ -66,6 +67,9 @@ const ALIASES = {js: 'ts', javascript: 'ts', typescript: 'ts', py: 'python', rs:
 // Pages in each language file, after its quickstart
 const INTRODUCTION = 'README';
 const API_REFERENCE = 'api-reference/';
+// The libraries and tools that work with A5, so an agent reading only its
+// language's file still learns what building blocks exist
+const ECOSYSTEM = 'ecosystem/README';
 
 module.exports = function llmsPlugin(context, {docsDir, sidebar, summary}) {
   return {
@@ -259,7 +263,7 @@ function renameFunctions(text, rename) {
 }
 
 function languageFile(pages, language, names, {summary, siteUrl, version}) {
-  const ids = [INTRODUCTION, language.quickstart];
+  const ids = [INTRODUCTION, language.quickstart, ECOSYSTEM];
   const selected = pages.filter(page => ids.includes(page.id) || page.id.startsWith(API_REFERENCE));
   const header = [
     `# A5 for ${language.label}`,
@@ -276,8 +280,9 @@ function indexFile(pages, languages, {summary, siteUrl, version}) {
     '',
     `> ${summary}`,
     '',
-    `Documentation for A5 ${version}. The API is the same in every language, with names in each language's style: \`lonLatToCell\` in TypeScript, \`lonlat_to_cell\` in Python and Rust, \`a5_lonlat_to_cell\` in DuckDB and R. Read the file for the language you are using: it holds the introduction, quickstart and full API reference, with code samples in that language only.`,
+    `Documentation for A5 ${version}. The API is the same in every language, with names in each language's style: \`lonLatToCell\` in TypeScript, \`lonlat_to_cell\` in Python and Rust, \`a5_lonlat_to_cell\` in DuckDB and R. Read the file for the language you are using: it holds the introduction, quickstart, full API reference and the libraries and tools that work with A5, with code samples in that language only.`,
     '',
+    ...ecosystemNote(pages),
     '## Docs by language',
     '',
     ...languages.map(language => `- [${language.label}](${siteUrl}${language.file}): ${language.summary}`)
@@ -292,6 +297,17 @@ function indexFile(pages, languages, {summary, siteUrl, version}) {
     lines.push(`- [${page.title}](${page.url}.md)${description ? `: ${description}` : ''}`);
   }
   return `${lines.join('\n')}\n`;
+}
+
+// Points agents at the libraries and tools for visualization, conversion and
+// data work, which they would otherwise only find at the end of the index
+function ecosystemNote(pages) {
+  const page = pages.find(p => p.id === ECOSYSTEM);
+  if (!page) return [];
+  return [
+    `For visualization, conversion and data tools that work with A5 (deck.gl, lonboard, kepler.gl, QGIS, raster2dggs, vector2dggs, geoparquet.io, Portolan and more), see [${page.title}](${page.url}.md).`,
+    ''
+  ];
 }
 
 // First sentence of the first paragraph, for pages without a description
