@@ -49,6 +49,8 @@ Tools for visualizing A5 cell data.
 
 ## Conversion
 
+Tools for converting raster or vector data to A5 cells.
+
 - **a5px**: 📖 [Docs](https://belian-earth.github.io/a5px/) • 🔗 [Source](https://github.com/belian-earth/a5px) *Aggregates raster pixels into A5 cells, from R.*
 - **dggs_stream**: 🔗 [Source](https://github.com/dmuldrew/dggs_stream) *Streams large rasters into A5 cell aggregates, from DuckDB, PostgreSQL, Python or the command line.*
 - **pycnogrid**: 📖 [Docs](https://higgicd.github.io/pycnogrid/) • 📦 [Package](https://cran.r-project.org/package=pycnogrid) • 🔗 [Source](https://github.com/higgicd/pycnogrid) *Interpolates polygon totals onto A5 cells, from R.*
@@ -56,6 +58,8 @@ Tools for visualizing A5 cell data.
 - **vector2dggs**: 📖 [Quickstart](https://github.com/manaakiwhenua/vector2dggs?tab=readme-ov-file#installation) • 📦 [Package](https://pypi.org/project/vector2dggs/) • 🔗 [Source](https://github.com/manaakiwhenua/vector2dggs) *Converts vector data to A5 cells, from the command line.*
 
 ## Tools
+
+General-purpose tools that build on top of A5.
 
 - **a5pyramid**: 📖 [Docs](https://belian-earth.github.io/a5pyramid/) • 🔗 [Source](https://github.com/belian-earth/a5pyramid) *Builds level-of-detail pyramids of A5 cells as Parquet, from R.*
 - **geoparquet.io**: 🔗 [Website](https://geoparquet.io/) • 📖 [Docs](https://geoparquet.io/guide/partition/#by-a5-cells) • 🔗 [Source](https://github.com/geoparquet/geoparquet-io) *Adds A5 cell columns to GeoParquet files and partitions them by cell.*
