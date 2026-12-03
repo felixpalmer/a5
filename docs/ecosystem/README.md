@@ -91,25 +91,17 @@ Streams [a5pyramid](https://github.com/belian-earth/a5pyramid) pyramids from Par
 ### Streamlit
 📖 [Demo](https://a5-vs-h3-app-demo.streamlit.app/) • 📦 [Package](https://pypi.org/project/streamlit-hexviz/) • 🔗 [Source](https://github.com/Robert-Ziegltrum/streamlit-hexviz)
 
-## Tools
+## Conversion
 
 ### a5px (R)
 Aggregates raster pixels into A5 cells, streaming GeoTIFFs and cloud-optimised GeoTIFFs, with a Rust engine.
 
 📖 [Docs](https://belian-earth.github.io/a5px/) • 🔗 [Source](https://github.com/belian-earth/a5px)
 
-### a5pyramid (R)
-Builds level-of-detail pyramids of A5 cells as Parquet, which browsers read with HTTP range requests, with a Rust engine.
-
-📖 [Docs](https://belian-earth.github.io/a5pyramid/) • 🔗 [Source](https://github.com/belian-earth/a5pyramid)
-
 ### dggs_stream
 Streams large rasters into A5, H3, S2 or HEALPix cell aggregates, as a DuckDB extension, a PostgreSQL extension, a Python/Polars package or a command-line tool.
 
 🔗 [Source](https://github.com/dmuldrew/dggs_stream)
-
-### GeoParquet
-🔗 [Website](https://geoparquet.io/) • 📖 [Docs](https://geoparquet.io/guide/partition/#by-a5-cells) • 🔗 [Source](https://github.com/geoparquet/geoparquet-io)
 
 ### pycnogrid
 R package for pycnophylactic interpolation of polygon totals to A5 and other grid systems.
@@ -118,6 +110,19 @@ R package for pycnophylactic interpolation of polygon totals to A5 and other gri
 
 ### raster2dggs
 📖 [Quickstart](https://github.com/manaakiwhenua/raster2dggs?tab=readme-ov-file#installation) • 📦 [Package](https://pypi.org/project/raster2dggs/) • 🔗 [Source](https://github.com/manaakiwhenua/raster2dggs)
+
+### vector2dggs
+📖 [Quickstart](https://github.com/manaakiwhenua/vector2dggs?tab=readme-ov-file#installation) • 📦 [Package](https://pypi.org/project/vector2dggs/) • 🔗 [Source](https://github.com/manaakiwhenua/vector2dggs)
+
+## Tools
+
+### a5pyramid (R)
+Builds level-of-detail pyramids of A5 cells as Parquet, which browsers read with HTTP range requests, with a Rust engine.
+
+📖 [Docs](https://belian-earth.github.io/a5pyramid/) • 🔗 [Source](https://github.com/belian-earth/a5pyramid)
+
+### GeoParquet
+🔗 [Website](https://geoparquet.io/) • 📖 [Docs](https://geoparquet.io/guide/partition/#by-a5-cells) • 🔗 [Source](https://github.com/geoparquet/geoparquet-io)
 
 ### spml
 Spatial machine learning from [PySAL](https://pysal.org/), with A5 cells for spatial cross-validation.
@@ -128,8 +133,5 @@ Spatial machine learning from [PySAL](https://pysal.org/), with A5 cells for spa
 Converts GeoParquet to PMTiles, aggregating features into A5 cells for overview levels.
 
 📖 [Docs](https://geoparquet-io.github.io/tylertoo/) • 📦 [Package](https://crates.io/crates/tylertoo) • 🔗 [Source](https://github.com/geoparquet-io/tylertoo)
-
-### vector2dggs
-📖 [Quickstart](https://github.com/manaakiwhenua/vector2dggs?tab=readme-ov-file#installation) • 📦 [Package](https://pypi.org/project/vector2dggs/) • 🔗 [Source](https://github.com/manaakiwhenua/vector2dggs)
 
 _Have a library you would like to share? Make an [Issue](https://github.com/felixpalmer/a5/issues)_
