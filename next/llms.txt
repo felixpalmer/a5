@@ -2,7 +2,9 @@
 
 > A5 is a discrete global grid system (DGGS) that divides the Earth into equal-area pentagonal cells, at 31 resolutions from the whole world down to 30mm², each identified by a 64-bit integer.
 
-Documentation for A5 1.0.0-beta.4. The API is the same in every language, with names in each language's style: `lonLatToCell` in TypeScript, `lonlat_to_cell` in Python and Rust, `a5_lonlat_to_cell` in DuckDB and R. Read the file for the language you are using: it holds the introduction, quickstart and full API reference, with code samples in that language only.
+Documentation for A5 1.0.0-beta.4. The API is the same in every language, with names in each language's style: `lonLatToCell` in TypeScript, `lonlat_to_cell` in Python and Rust, `a5_lonlat_to_cell` in DuckDB and R. Read the file for the language you are using: it holds the introduction, quickstart, full API reference and the libraries and tools that work with A5, with code samples in that language only.
+
+For visualization, conversion and data tools that work with A5 (deck.gl, lonboard, kepler.gl, QGIS, raster2dggs, vector2dggs, geoparquet.io, Portolan and more), see [Libraries & Integrations](https://a5geo.org/next/docs/ecosystem.md).
 
 ## Docs by language
 
@@ -52,6 +54,6 @@ Documentation for A5 1.0.0-beta.4. The API is the same in every language, with n
 
 ## Ecosystem
 
-- [Libraries & Integrations](https://a5geo.org/next/docs/ecosystem.md): Official A5 libraries for TypeScript, Python and Rust, community libraries, and integrations such as DuckDB, deck.gl and QGIS.
+- [Libraries & Integrations](https://a5geo.org/next/docs/ecosystem.md): Libraries and tools that work with A5: core libraries for TypeScript, Python, Rust, DuckDB and R; visualization with deck.gl, lonboard, kepler.gl and QGIS; conversion with raster2dggs, vector2dggs and dggs_stream; and data tools such as geoparquet.io and Portolan.
 - [Podcasts & Talks](https://a5geo.org/next/docs/ecosystem/podcasts-and-talks.md): Podcasts and conference talks about A5.
 - [Polyglot Mirroring](https://a5geo.org/next/docs/ecosystem/polyglot-mirroring.md): How A5 keeps its TypeScript, Python and Rust implementations identical, with LLM-assisted porting.
