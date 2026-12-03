@@ -31,7 +31,8 @@ Libraries that implement the [A5 API](./api-reference), kept up to date by proje
 
 Community libraries that implement the [A5 API](./api-reference), may lag the core libraries.
 
-### a5go (Go)
+### a5go
+
 🔗 [Source](https://github.com/corewood-tech/a5go)
 
 ### PostgreSQL
@@ -69,7 +70,7 @@ A GIS written in Rust, for the desktop, the web and mobile, which generates A5 g
 
 Tools for visualizing A5 cell data.
 
-### a5view (R)
+### a5view
 Draws A5 cells in R: static plots with ggplot2 and interactive maps with deck.gl.
 
 📖 [Docs](https://belian-earth.github.io/a5view/) • 🔗 [Source](https://github.com/belian-earth/a5view)
@@ -77,7 +78,7 @@ Draws A5 cells in R: static plots with ggplot2 and interactive maps with deck.gl
 ### deck.gl
 📖 [Docs](https://deck.gl/docs/api-reference/geo-layers/a5-layer) • 🌍 [Demo app](https://deck.gl/examples/global-grids) • 🔗 [Source](https://github.com/visgl/deck.gl/blob/master/modules/geo-layers/src/a5-layer/a5-layer.ts)
 
-### deck.gl-a5pyramid (JavaScript)
+### deck.gl-a5pyramid
 Streams [a5pyramid](https://github.com/belian-earth/a5pyramid) pyramids from Parquet into deck.gl, coloured on the GPU, with no tile server.
 
 🔗 [Source](https://github.com/belian-earth/deck.gl-a5pyramid)
@@ -93,8 +94,8 @@ Streams [a5pyramid](https://github.com/belian-earth/a5pyramid) pyramids from Par
 
 ## Conversion
 
-### a5px (R)
-Aggregates raster pixels into A5 cells, streaming GeoTIFFs and cloud-optimised GeoTIFFs, with a Rust engine.
+### a5px
+An R package that aggregates raster pixels into A5 cells, streaming GeoTIFFs and cloud-optimised GeoTIFFs, with a Rust engine.
 
 📖 [Docs](https://belian-earth.github.io/a5px/) • 🔗 [Source](https://github.com/belian-earth/a5px)
 
@@ -116,8 +117,8 @@ R package for pycnophylactic interpolation of polygon totals to A5 and other gri
 
 ## Tools
 
-### a5pyramid (R)
-Builds level-of-detail pyramids of A5 cells as Parquet, which browsers read with HTTP range requests, with a Rust engine.
+### a5pyramid
+An R package that builds level-of-detail pyramids of A5 cells as Parquet, which browsers read with HTTP range requests, with a Rust engine.
 
 📖 [Docs](https://belian-earth.github.io/a5pyramid/) • 🔗 [Source](https://github.com/belian-earth/a5pyramid)
 
