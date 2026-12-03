@@ -1,5 +1,5 @@
 ---
-description: "A5's core libraries for DuckDB, Python, R, Rust and TypeScript, and the applications, visualization libraries and tools that support A5."
+description: "Libraries and tools that work with A5: core libraries for TypeScript, Python, Rust, DuckDB and R; visualization with deck.gl, lonboard, kepler.gl and QGIS; conversion with raster2dggs, vector2dggs and dggs_stream; and data tools such as geoparquet.io and Portolan."
 ---
 
 # Libraries & Integrations
