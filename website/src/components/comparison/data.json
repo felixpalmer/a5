@@ -256,7 +256,10 @@
         "note": "rhealpixdggs-py, the reference implementation of the OGC standard"
       },
       "equalArea": "green",
-      "aperture": "red",
+      "aperture": {
+        "rating": "red",
+        "note": "9 by default; 4 with the optional 2×2 subdivision"
+      },
       "hierarchy": "green",
       "continuity": "red",
       "coverage": "green",
@@ -266,7 +269,7 @@
       },
       "topology": {
         "rating": "red",
-        "note": "Quadrilaterals, plus a round cap cell at each pole and triangular dart cells along the diagonals of the polar regions, more of them at each resolution"
+        "note": "Mostly quadrilaterals, plus a round cap cell at each pole and triangular dart cells; only quadrilaterals with the optional 2×2 subdivision"
       },
       "neighbors": "red",
       "compactness": "yellow"
