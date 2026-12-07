@@ -275,7 +275,7 @@ const FEATURES = [
   },
   {
     title: 'Built for big data',
-    text: 'Cell IDs follow a global space-filling curve that never crosses itself, so polygons and coverings are compact ID ranges. Fill, union and intersect billions of cells in seconds, and use A5 as a natural partitioning key.'
+    text: 'Cell IDs follow a continuous space-filling curve that connects cells globally with no large jumps, so polygons and coverings reduce to a small number of contiguous ID ranges. Fill, union and intersect billions of cells in seconds, and use A5 as a natural partitioning key.'
   },
   {
     title: 'Unmistakable on a map',

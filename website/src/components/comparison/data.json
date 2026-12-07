@@ -68,14 +68,14 @@
       "glossary": "How the cells at the next finer resolution (a cell's children) relate to the cell (their parent). Rolling data up to coarser cells is only exact when the children subdivide their parent."
     },
     {
-      "key": "locality",
-      "label": "Locality",
+      "key": "continuity",
+      "label": "Continuity",
       "levels": {
-        "green": "Consecutive IDs are always (nearly) neighboring cells, with no large jumps in the space-filling curve",
-        "red": "The space-filling curve can make large jumps between consecutive IDs"
+        "green": "Continuous: consecutive IDs are (nearly) always neighboring cells, with no large jumps in the space-filling curve",
+        "red": "Discontinuous: the space-filling curve can make large jumps between consecutive IDs"
       },
       "group": "essentials",
-      "glossary": "How consecutive cell IDs map onto the space-filling curve. Systems without large jumps in the curve can exploit this property to greatly improve algorithm performance, for example when filling polygons with cells."
+      "glossary": "Whether the space-filling curve that orders the cell IDs is continuous. A continuous curve has no large jumps between consecutive cell IDs, which algorithms such as polygon filling exploit to greatly improve performance."
     },
     {
       "key": "coverage",
@@ -141,7 +141,7 @@
       "equalArea": "green",
       "aperture": "green",
       "hierarchy": "red",
-      "locality": "green",
+      "continuity": "green",
       "coverage": "green",
       "resolution": {
         "rating": "green",
@@ -162,7 +162,7 @@
       "equalArea": "red",
       "aperture": "yellow",
       "hierarchy": "yellow",
-      "locality": "red",
+      "continuity": "red",
       "coverage": "green",
       "resolution": {
         "rating": "red",
@@ -183,7 +183,7 @@
       "equalArea": "red",
       "aperture": "green",
       "hierarchy": "green",
-      "locality": "green",
+      "continuity": "green",
       "coverage": "green",
       "resolution": {
         "rating": "green",
@@ -207,7 +207,7 @@
       "equalArea": "red",
       "aperture": "red",
       "hierarchy": "green",
-      "locality": "red",
+      "continuity": "red",
       "coverage": "green",
       "resolution": {
         "rating": "yellow",
@@ -231,7 +231,7 @@
       "equalArea": "red",
       "aperture": "green",
       "hierarchy": "green",
-      "locality": "red",
+      "continuity": "red",
       "coverage": {
         "rating": "red",
         "note": "Web Mercator stops at 85.05° north and south, leaving out the poles"
@@ -258,7 +258,7 @@
       "equalArea": "green",
       "aperture": "red",
       "hierarchy": "green",
-      "locality": "red",
+      "continuity": "red",
       "coverage": "green",
       "resolution": {
         "rating": "red",
@@ -282,7 +282,7 @@
       "equalArea": "yellow",
       "aperture": "yellow",
       "hierarchy": "yellow",
-      "locality": "red",
+      "continuity": "red",
       "coverage": "green",
       "resolution": {
         "rating": "yellow",
