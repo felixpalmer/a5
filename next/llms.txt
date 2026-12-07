@@ -17,7 +17,7 @@ For visualization, conversion and data tools that work with A5 (deck.gl, lonboar
 ## Overview
 
 - [Introduction](https://a5geo.org/next/docs.md): A5 divides the world into exactly equal-area pentagonal cells at 31 resolutions, each identified by a stable 64-bit integer. What it is for and where to start.
-- [Comparison](https://a5geo.org/next/docs/comparison.md): How A5 compares with other spatial grids (H3, S2, Geohash, Quadkey, rHEALPix and IGEO7) on adoption, API, coverage, equal area, resolution, aperture, hierarchy, locality, topology, neighbors and compactness.
+- [Comparison](https://a5geo.org/next/docs/comparison.md): How A5 compares with other spatial grids (H3, S2, Geohash, Quadkey, rHEALPix and IGEO7) on adoption, API, coverage, equal area, resolution, aperture, hierarchy, continuity, topology, neighbors and compactness.
 - [What's New](https://a5geo.org/next/docs/whats-new.md): What's new in A5 v1: permanent cell IDs, coverings and set operations, spatial hierarchy functions and faster traversal and polygon filling.
 - [Upgrade Guide](https://a5geo.org/next/docs/upgrade-guide.md): Upgrading to A5 v1: the new cell IDs, migrating stored v0 data, coverings and API changes, and using A5 with deck.gl.
 

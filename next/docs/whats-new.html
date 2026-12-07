@@ -5,7 +5,7 @@
 <meta name="generator" content="Docusaurus v3.7.0">
 <title data-rh="true">What&#x27;s New | A5</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://a5geo.org/next/images/a5-globe.jpg"><meta data-rh="true" name="twitter:image" content="https://a5geo.org/next/images/a5-globe.jpg"><meta data-rh="true" property="og:url" content="https://a5geo.org/next/docs/whats-new"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="What&#x27;s New | A5"><meta data-rh="true" name="description" content="What&#x27;s new in A5 v1: permanent cell IDs, coverings and set operations, spatial hierarchy functions and faster traversal and polygon filling."><meta data-rh="true" property="og:description" content="What&#x27;s new in A5 v1: permanent cell IDs, coverings and set operations, spatial hierarchy functions and faster traversal and polygon filling."><link data-rh="true" rel="icon" href="/next/images/pentagon.svg"><link data-rh="true" rel="canonical" href="https://a5geo.org/next/docs/whats-new"><link data-rh="true" rel="alternate" href="https://a5geo.org/next/docs/whats-new" hreflang="en"><link data-rh="true" rel="alternate" href="https://a5geo.org/next/docs/whats-new" hreflang="x-default"><link rel="alternate" type="application/rss+xml" href="/next/blog/rss.xml" title="A5 RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/next/blog/atom.xml" title="A5 Atom Feed"><link rel="stylesheet" href="/next/assets/css/styles.382b5a3b.css">
-<script src="/next/assets/js/runtime~main.60a6d9a1.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.8785b572.js" defer="defer"></script>
 <script src="/next/assets/js/main.49949fba.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -15,7 +15,7 @@
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="cell-ids">Cell IDs<a href="#cell-ids" class="hash-link" aria-label="Direct link to Cell IDs" title="Direct link to Cell IDs">​</a></h3>
 <img src="/next/assets/images/whatsnew-teohedron-46f34ebc40364ccf3a970ac058e50055.gif" style="width:100%;max-width:600px">
 <ul>
-<li><strong>New teohedral space-filling curve</strong> which <a href="/next/examples/teohedral-curve">does not self-intersect</a>, greatly improving performance</li>
+<li><strong>New teohedral space-filling curve</strong> which is <a href="/next/examples/teohedral-curve">continuous</a>, connecting cells with no large jumps (and never crossing itself), greatly improving performance</li>
 <li>As a consequence, while cell geometry is unchanged, <strong>cell IDs</strong> change. Cell IDs are now frozen and will not change in future versions</li>
 <li>Resolution 1 cells are now also pentagons, so the system has a single <strong>cell topology</strong> throughout</li>
 </ul>
