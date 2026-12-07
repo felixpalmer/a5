@@ -15,7 +15,7 @@ Once data is in cells, very different datasets can be joined, aggregated and com
 ## Key strengths
 
 - **Equal area, single topology**: every cell is an exactly equal-area pentagon with 5 neighbors, so aggregates are free of bias from unequal cell sizes. See [A5 vs H3](/docs/recipes/a5-vs-h3).
-- **Built for big data**: cell IDs follow a [space-filling curve](/examples/teohedral-curve) that never crosses itself, so polygons and coverings are compact ID ranges. Billions of cells can be filled, combined and counted in seconds.
+- **Built for big data**: cell IDs follow a continuous [space-filling curve](/examples/teohedral-curve) that connects cells globally with no large jumps, so polygons and coverings reduce to a small number of contiguous ID ranges. Billions of cells can be filled, combined and counted in seconds.
 - **Fast & rich API**: high-level functions for [indexing](/docs/api-reference/indexing), [hierarchy](/docs/api-reference/hierarchy), [traversal](/docs/api-reference/traversal) and [coverings](/docs/api-reference/coverings), with a native Rust core.
 - **Strong ecosystem**: official libraries for [TypeScript](/docs/quickstart/javascript), [Python](/docs/quickstart/python) and [Rust](/docs/quickstart/rust), with [DuckDB](/docs/quickstart/duckdb), [PostgreSQL](/docs/quickstart/postgresql), R, QGIS and deck.gl integrations. See the [Ecosystem](/docs/ecosystem).
 
