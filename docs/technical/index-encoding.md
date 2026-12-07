@@ -158,7 +158,7 @@ Parent: 011000 111011   10 00000...  (res 4)
 
 ### 2. Spatial Locality
 
-Cells that are geographically close tend to have similar cell IDs, which is excellent for database range queries and spatial clustering.
+A5's space-filling curve is *continuous*: consecutive cells are neighbors or at most a step over one or two cells, unlike Z-order curves such as Geohash, which make large jumps. A compact region therefore maps to a small number of contiguous ID ranges, which is excellent for database range queries and spatial clustering, and lets algorithms such as polygon filling and set operations work on whole ranges rather than individual cells.
 
 
 ### 3. Fixed Size
