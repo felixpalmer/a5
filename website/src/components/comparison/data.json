@@ -71,7 +71,7 @@
       "key": "continuity",
       "label": "Continuity",
       "levels": {
-        "green": "Continuous: consecutive IDs are (nearly) always neighboring cells, with no large jumps in the space-filling curve",
+        "green": "Continuous: consecutive IDs are always nearby cells, with no large jumps in the space-filling curve",
         "red": "Discontinuous: the space-filling curve can make large jumps between consecutive IDs"
       },
       "group": "essentials",
